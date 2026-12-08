@@ -14,7 +14,7 @@
     "transients"
   ],
   "type": "library",
-  "license": "GPL-2.0-only",
+  "license": "GPL-2.0-or-later",
   "autoload": {
     "psr-4": {
       "CodeZone\\WPSupport\\": "src/"
