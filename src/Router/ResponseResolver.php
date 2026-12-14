@@ -117,7 +117,11 @@ class ResponseResolver implements ResponseResolverInterface
         if ( $this->renderer ) {
             $this->renderer->render( $response );
         } else {
-            echo $response->getBody(); //phpcs:ignore
+            // The body is the HTML the route's handler rendered, already escaped where
+            // it was built. The ignore sits on its own line so it survives php-scoper,
+            // which moves trailing comments onto the next line.
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+            echo $response->getBody();
             die();
         }
     }
